@@ -1,0 +1,3 @@
+rootProject.name = 'anmdmr-notificari-livrari-intracomunitare'
+
+include 'data', 'web'

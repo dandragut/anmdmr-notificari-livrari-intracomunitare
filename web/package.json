@@ -1,0 +1,22 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "An Oracle JavaScript Extension Toolkit(JET) web app",
+  "devDependencies": {
+    "@oracle/ojet-cli": "~21.1.0",
+    "fs-extra": "^8.1.0",
+    "glob": "10.4.5",
+    "underscore": "^1.10.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "private": true,
+  "overrides": {
+    "@types/minimatch": "5.1.2"
+  },
+  "dependencies": {
+    "@oracle/oraclejet": "~21.1.0",
+    "@oracle/oraclejet-core-pack": "~21.1.0"
+  }
+}

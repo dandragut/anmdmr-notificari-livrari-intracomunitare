@@ -1,0 +1,264 @@
+/*
+    Document   : override
+    Created on : <date>
+    Author     : <author>
+    Description:
+        This is where any of your application specific styles should be included
+*/
+
+.send-off-screen {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.app-header-title {
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1rem 0 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.oj-web-applayout-footer {
+  display: flex;
+  align-items: center;
+}
+
+.app-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.app-footer-row ul {
+  margin: 0;
+  padding: 0;
+}
+
+#notificari-root {
+  padding-top: 0;
+}
+
+.notifications-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.notification-source {
+  flex: 1 1 23rem;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.notification-source oj-select-single {
+  flex: none;
+}
+
+.notification-paging {
+  flex: 1 1 47rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.notification-paging .oj-pagingcontrol-nav {
+  justify-content: flex-end;
+}
+
+.notification-table {
+  flex: 1 1 100%;
+  min-width: 0;
+  position: relative;
+}
+
+.notification-loading {
+  position: absolute;
+  /* Match the filter header's height and keep it visible during loading. */
+  inset: 3.5625rem 0 0;
+  overflow: hidden;
+  background-color: var(--oj-collection-bg-color);
+  pointer-events: none;
+}
+
+#notificari-table .oj-table-scroller::-webkit-scrollbar {
+  height: 1.25rem;
+}
+
+#notificari-table .oj-table-scroller::-webkit-scrollbar-thumb:horizontal {
+  background-color: rgb(var(--oj-palette-neutral-rgb-80));
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 0.75rem;
+}
+
+#notificari-table .oj-table-body-row {
+  cursor: pointer;
+}
+
+.entry-dialog {
+  width: min(36rem, 92vw);
+}
+
+.entry-fields {
+  margin: 0;
+}
+
+.entry-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.entry-fields dd {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+#notificari-table .oj-table-body-row:nth-child(even) > .oj-table-data-cell {
+  background-color: var(--oj-collection-cell-banded-bg-color);
+}
+
+@media (max-width: 450px) {
+  .notification-source {
+    flex-wrap: wrap;
+  }
+}
+
+/* JET renders the table's header tooltip in a separate popup. */
+#notificari-table_tooltip {
+  visibility: hidden !important;
+  pointer-events: none;
+}
+
+.notification-header {
+  min-width: 0;
+}
+
+.notification-header-filter {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Empty fields don't need to reserve space for the hidden clear button. */
+.notification-header-compact .oj-form-control-empty-clearicon .oj-inputtext-clear-icon-btn {
+  display: none;
+}
+
+.source-pdf-icon {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  margin-inline-end: 0.25rem;
+}
+
+.source-pdf-link {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 min(24rem, 55vw);
+  max-width: min(24rem, 55vw);
+  min-width: 0;
+}
+
+.source-pdf-placeholder {
+  height: 1.5em;
+  visibility: hidden;
+}
+
+.source-pdf-name-start {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.source-pdf-name-end {
+  flex: none;
+  white-space: nowrap;
+}
+
+.oj-web-applayout-content {
+  padding-top: 0.5rem;
+}
+
+oj-module.oj-web-applayout-content:has(.about-content) {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.about-content a {
+  overflow-wrap: anywhere;
+}
+
+.about-credits {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.app-header-title p {
+  margin: 0 0 0.125rem;
+}
+
+/* Keep the first tab on the left and push the last one (About) to the right */
+#navTabBar .oj-tabbar-list {
+  width: 100%;
+}
+
+#navTabBar .oj-tabbar-item > a,
+#navTabBar .oj-navigationlist-item-content {
+  display: flex;
+  align-items: center;
+}
+
+#navTabBar .oj-navigationlist-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+#navTabBar .oj-tabbar-item:last-child {
+  margin-inline-start: auto;
+}
+
+.demo-oracle-icon {
+  width:137px;
+  content:url("images/oracle_logo.svg")
+}
+
+html:not([dir="rtl"]) .demo-oracle-icon {
+  padding-right:4px
+}
+
+html[dir="rtl"] .demo-oracle-icon {
+  padding-left:4px
+}
+
+.demo-oracle-icon:before {
+  display:inline
+}
+
+.demo-appheader-avatar {
+  width:24px;
+  height:24px
+}
+
+.demo-appheader-avatar:before {
+  content:url("images/avatar_24px.png")
+}
+@media (-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi), (min-resolution: 1.5dppx) {
+  .demo-appheader-avatar:before {
+      content:url("images/avatar_24px_2x.png");
+      -webkit-transform:translate(-25%, -25%) scale(0.5);
+      transform:translate(-25%, -25%) scale(0.5)
+  }
+}

@@ -1,0 +1,85 @@
+<div id="notificari-root" class="oj-hybrid-padding">
+  <p class="oj-text-color-danger"><oj-bind-text value="[[error]]"></oj-bind-text></p>
+  <div class="notifications-layout" :style="[[{visibility: layoutReady() ? 'visible' : 'hidden'}]]">
+    <div class="notification-source oj-flex oj-sm-align-items-center" style="gap: 0.75rem;">
+      <oj-select-single style="width: 8rem;"
+                        label-hint="[[translations.notifications]]"
+                        label-edge="none"
+                        data="[[datasets]]"
+                        value="{{selectedDataset}}">
+      </oj-select-single>
+      <oj-bind-if test="[[selectedPdfUrl]]">
+        <a class="source-pdf-link" :href="[[selectedPdfUrl]]"
+           :title="[[selectedPdfName]]" :aria-label="[[selectedPdfName]]"
+           target="_blank" rel="noopener noreferrer">
+          <img class="source-pdf-icon" src="css/images/file-pdf.svg" alt="">
+          <span class="source-pdf-name-start" aria-hidden="true"><oj-bind-text value="[[pdfNameStart]]"></oj-bind-text></span><span class="source-pdf-name-end" aria-hidden="true"><oj-bind-text value="[[pdfNameEnd]]"></oj-bind-text></span>
+        </a>
+      </oj-bind-if>
+      <oj-bind-if test="[[loading() && !selectedPdfUrl()]]">
+        <span class="source-pdf-link source-pdf-placeholder" aria-hidden="true"></span>
+      </oj-bind-if>
+    </div>
+    <oj-paging-control id="notificari-paging" class="notification-paging"
+                       data="[[dataProvider]]" page-size="[[pageSize]]"
+                       :style="[[{visibility: loading() ? 'hidden' : 'visible'}]]"
+                       translations="[[pagingTranslations]]"></oj-paging-control>
+    <div class="notification-table">
+      <oj-table id="notificari-table"
+              :aria-label="[[translations.notificationsTitle]]"
+              :aria-hidden="[[loading() ? 'true' : 'false']]"
+              :aria-busy="[[loading() ? 'true' : 'false']]"
+              :inert="[[loading() ? '' : null]]"
+              data="[[dataProvider]]"
+              display="grid"
+              columns="[[columns]]"
+              class="demo-table-container"
+              :style="[[{width: '100%', height: tableHeight()}]]">
+      <template slot="headerTemplate">
+        <div :class="[['notification-header' + ($current.columnIndex >= 6 ? ' notification-header-compact' : '')]]">
+          <oj-bind-if test="[[$current.columnIndex === 0]]">
+            <span><oj-bind-text value="[[$current.headerText]]"></oj-bind-text></span>
+          </oj-bind-if>
+          <oj-bind-if test="[[$current.columnIndex > 0]]">
+            <span class="oj-helper-hidden-accessible"><oj-bind-text value="[[$current.headerText]]"></oj-bind-text></span>
+            <oj-input-text class="notification-header-filter"
+                           placeholder="[[filters[$current.columnIndex - 1].label]]"
+                           :title="[[filters[$current.columnIndex - 1].label]]"
+                           :aria-label="[[filters[$current.columnIndex - 1].label]]"
+                           disabled="[[loading]]"
+                           clear-icon="conditional"
+                           raw-value="{{filters[$current.columnIndex - 1].value}}">
+            </oj-input-text>
+          </oj-bind-if>
+        </div>
+      </template>
+      <template slot="cellTemplate" data-oj-as="cell"><oj-bind-for-each data="[[highlightParts(cell.columnIndex, cell.data)]]"><template data-oj-as="part"><oj-bind-if test="[[part.data.match]]"><b><oj-bind-text value="[[part.data.text]]"></oj-bind-text></b></oj-bind-if><oj-bind-if test="[[!part.data.match]]"><oj-bind-text value="[[part.data.text]]"></oj-bind-text></oj-bind-if></template></oj-bind-for-each></template>
+      </oj-table>
+      <oj-bind-if test="[[loading]]">
+        <div class="notification-loading oj-table-grid-display" role="status" :aria-label="[[translations.loading]]">
+          <oj-bind-for-each data="[[loadingRows]]">
+            <template>
+              <div class="oj-table-skeleton-container"><div class="oj-table-skeleton oj-animation-skeleton"></div></div>
+            </template>
+          </oj-bind-for-each>
+        </div>
+      </oj-bind-if>
+    </div>
+  </div>
+  <oj-dialog id="entry-dialog" dialog-title="[[entryTitle]]" cancel-behavior="icon" drag-affordance="none" header-decoration="off" resize-behavior="none" class="entry-dialog"
+             on-oj-animate-start="[[skipAnimation]]">
+    <div slot="body">
+      <dl class="entry-fields">
+        <oj-bind-for-each data="[[entryFields]]">
+          <template data-oj-as="field">
+            <dt class="oj-text-color-secondary oj-typography-body-sm"><oj-bind-text value="[[field.data.label]]"></oj-bind-text></dt>
+            <dd><oj-bind-text value="[[field.data.value]]"></oj-bind-text></dd>
+          </template>
+        </oj-bind-for-each>
+      </dl>
+    </div>
+    <div slot="footer" class="entry-footer">
+      <oj-button chroming="callToAction" label="[[translations.close]]" on-oj-action="[[closeEntry]]"></oj-button>
+    </div>
+  </oj-dialog>
+</div>

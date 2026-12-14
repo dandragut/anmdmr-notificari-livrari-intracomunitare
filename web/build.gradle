@@ -1,0 +1,26 @@
+// Oracle JET app (loaded from the Oracle CDN, see src/js/path_mapping.json "use": "cdn")
+def npm = System.getProperty('os.name').toLowerCase().contains('windows') ? 'npm.cmd' : 'npm'
+
+tasks.register('npmInstall', Exec) {
+    inputs.file 'package.json'
+    outputs.dir 'node_modules'
+    commandLine npm, 'install'
+}
+
+tasks.register('ojetBuild', Exec) {
+    dependsOn 'npmInstall'
+    inputs.dir 'src'
+    outputs.dir 'web'
+    commandLine npm, 'exec', '--', 'ojet', 'build', '--release'
+}
+
+tasks.register('serve', Exec) {
+    group = 'application'
+    description = 'Runs ojet serve'
+    dependsOn 'npmInstall'
+    commandLine npm, 'exec', '--', 'ojet', 'serve'
+}
+
+tasks.register('build') {
+    dependsOn 'ojetBuild'
+}

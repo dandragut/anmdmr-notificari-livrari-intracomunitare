@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!--
+ Copyright (c) 2014, 2026, Oracle and/or its affiliates.
+ Licensed under The Universal Permissive License (UPL), Version 1.0
+ as shown at https://oss.oracle.com/licenses/upl/
+ -->
+
+<!-- ************************ IMPORTANT INFORMATION ************************************
+  This web navigation bar template is provided as an example of how to configure
+  a JET web application with a navigation bar as a single page application
+  using ojRouter and oj-module.  It contains the Oracle JET framework and a default
+  requireJS configuration file to show how JET can be setup in a common application.
+  This project template can be used in conjunction with demo code from the JET
+  website to test JET component behavior and interactions.
+
+  Any CSS styling with the prefix "demo-" is for demonstration only and is not
+  provided as part of the JET framework.
+
+  Please see the demos under Cookbook/Patterns/App Shell: Web and the CSS documentation
+  under Support/API Docs/Non-Component Styling on the JET website for more information on how to use
+  the best practice patterns shown in this template.
+
+  Aria Landmark role attributes are added to the different sections of the application
+  for accessibility compliance. If you change the type of content for a specific
+  section from what is defined, you should also change the role value for that
+  section to represent the appropriate content type.
+  ***************************** IMPORTANT INFORMATION ************************************ -->
+<html lang="ro">
+  <head>
+    <title>Medicamente de uz uman - Notificări livrări intracomunitare</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1">
+    <link rel="icon" href="css/images/JET-Favicon-Red-32x32.png" type="image/x-icon" />
+
+    <!-- This is the main css file for the default theme -->
+		<!-- injector:theme -->
+		<!-- endinjector -->
+
+    <!-- This contains icon fonts used by the starter template -->
+		<!-- injector:font -->
+		<!-- endinjector:font -->
+
+    <!-- This is where you would add any app specific styling -->
+    <link rel="stylesheet" href="css/app.css" type="text/css"/>
+
+  </head>
+  <body class="oj-web-applayout-body">
+    <!-- Template for rendering navigation items -->
+    <script type="text/html" id="navTemplate">
+      <li><a href="#">
+        <span :class="[['oj-navigationlist-item-icon ' + $data.detail.iconClass]]"></span>
+        <oj-bind-text value="[[$data.detail.label]]"></oj-bind-text>
+      </a></li>
+    </script>
+
+    <div id="globalBody" class="oj-web-applayout-page">
+
+      <div id="announce" tabindex="-1" class="send-off-screen" :aria-live="[[manner]]" aria-atomic="true">
+          <p id="ariaLiveMessage"><oj-bind-text value="[[message]]"></oj-bind-text></p>
+      </div>
+
+      <!--
+         ** Oracle JET V21.0.0 web application navigation bar and header patterns.
+         ** Please see the demos under Cookbook/Patterns/App Shell: Web
+         ** and the CSS documentation under Support/API Docs/Non-Component Styling
+         ** on the JET website for more information on how to use this pattern.
+      -->
+      <header role="banner" class="oj-web-applayout-header">
+        <div class="oj-web-applayout-max-width oj-flex-bar oj-sm-align-items-center">
+          <div class="oj-flex-bar-middle app-header-title">
+            <p><oj-bind-text value="[[appName]]"></oj-bind-text></p>
+            <a href="https://www.anm.ro/medicamente-de-uz-uman/notificari-livrari-intracomunitare/" target="_blank">https://www.anm.ro/medicamente-de-uz-uman/notificari-livrari-intracomunitare/</a>
+          </div>
+          <div class="oj-flex-bar-end">
+            <!-- Responsive Toolbar -->
+            <oj-toolbar>
+              <oj-menu-button id="language-select" chroming="borderless"
+                              :aria-label="[[translations.language + ': ' + (language === 'ro' ? 'Română' : 'English')]]">
+                <span><oj-bind-text value="[[language === 'ro' ? 'Română' : 'English']]"></oj-bind-text></span>
+                <span slot="endIcon" class="oj-component-icon oj-button-menu-dropdown-icon"></span>
+                <oj-menu slot="menu" on-oj-menu-action="[[changeLanguage]]">
+                  <oj-option value="ro"><span lang="ro">Română</span></oj-option>
+                  <oj-option value="en"><span lang="en">English</span></oj-option>
+                </oj-menu>
+              </oj-menu-button>
+            </oj-toolbar>
+          </div>
+        </div>
+        <div role="navigation" class="oj-web-applayout-max-width oj-web-applayout-navbar">
+          <oj-tab-bar id="navTabBar" data="[[navDataProvider]]"
+                              :class="[[{'oj-md-condense oj-md-justify-content-flex-start': !smScreen()}]]"
+                              display="[[smScreen() ? 'icons' : 'all']]"
+                              edge="top"
+                              item.renderer="[[KnockoutTemplateUtils.getRenderer('navTemplate', true)]]"
+                              selection="{{selection.path}}">
+          </oj-tab-bar>
+        </div>
+      </header>
+      <oj-module role="main" class="oj-web-applayout-max-width oj-web-applayout-content" config="[[moduleAdapter.koObservableConfig]]">
+      </oj-module>
+      <footer class="oj-web-applayout-footer" role="contentinfo">
+        <div class="oj-web-applayout-footer-item oj-web-applayout-max-width app-footer-row">
+          <ul>
+            <oj-bind-for-each data="[[footerLinks]]">
+              <template>
+                <li>
+                  <a :id="[[$current.data.linkId]]" :href="[[$current.data.linkTarget]]">
+                    <oj-bind-text value="[[$current.data.name]]"></oj-bind-text>
+                  </a>
+                </li>
+              </template>
+            </oj-bind-for-each>
+          </ul>
+          <span class="app-footer-copyright oj-text-color-secondary oj-typography-body-sm">
+            <oj-bind-text value="[[translations.copyright]]"></oj-bind-text>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- This injects script tags for the main javascript files -->
+		<!-- injector:scripts -->
+		<!-- endinjector -->
+
+  </body>
+</html>
